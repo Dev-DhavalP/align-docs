@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Screen Off Widget</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.875rem;
+      line-height: 1.25;
+      color: #111827;
+    }
+
+    .meta {
+      margin: 0;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .meta strong {
+      color: #111827;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      background-color: #f3f4f6;
+      color: #111827;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 28px 16px 48px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy for Screen Off Widget</h1>
+      <p class="meta">
+        <strong>App Name:</strong> Screen Off Widget<br>
+        <strong>Package Name:</strong> <code>com.alignapps.widgetpro</code><br>
+        <strong>Developer:</strong> Align Apps4<br>
+        <strong>Effective Date:</strong> November 30, 2026<br>
+        <strong>Support Email:</strong> <a href="mailto:alignapps4@gmail.com">alignapps4@gmail.com</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="introduction">
+      <h2 id="introduction">1. Introduction</h2>
+      <p>
+        Align Apps4 ("we", "our", or "us") respects your privacy. This Privacy Policy explains how
+        <strong>Screen Off Widget</strong> (<code>com.alignapps.widgetpro</code>) handles information when you use the
+        application.
+      </p>
+      <p>
+        Screen Off Widget provides an invisible, resizable Android home-screen widget that locks your device screen when
+        you double-tap the widget area.
+      </p>
+    </section>
+
+    <section aria-labelledby="information-we-collect">
+      <h2 id="information-we-collect">2. Information We Collect</h2>
+      <p>
+        <strong>We do not collect, upload, sell, or share personal information.</strong>
+      </p>
+      <p>
+        Screen Off Widget does not require user accounts and does not collect your name, email address, phone number,
+        contacts, location, photos, files, device identifiers, or browsing history.
+      </p>
+    </section>
+
+    <section aria-labelledby="accessibility-service">
+      <h2 id="accessibility-service">3. Android Accessibility Service Usage</h2>
+      <p>
+        Screen Off Widget uses Android's Accessibility Service exclusively to perform the system screen-lock action
+        (<code>GLOBAL_ACTION_LOCK_SCREEN</code>) when you double-tap the home-screen widget.
+      </p>
+      <p>
+        Before you can open Android Accessibility settings or trigger screen locking from the widget, the app presents a
+        dedicated in-app disclosure and requires you to explicitly agree. You must then manually enable the
+        Accessibility Service in your device's Android Accessibility Settings.
+      </p>
+      <p>
+        In the app's Accessibility Service configuration, <code>canRetrieveWindowContent</code> is set to
+        <code>false</code> and no accessibility event types are configured. The Accessibility Service does not:
+      </p>
+      <ul>
+        <li>Read screen content or on-screen text.</li>
+        <li>Monitor your interactions or activity in other apps.</li>
+        <li>Record keystrokes or user input.</li>
+        <li>Capture screenshots.</li>
+        <li>Collect or transmit personal or sensitive information.</li>
+      </ul>
+      <p>
+        Screen Off Widget is a general-purpose utility for locking the device screen via a home-screen widget and is not
+        an accessibility tool designed for users with disabilities.
+      </p>
+    </section>
+
+    <section aria-labelledby="local-storage">
+      <h2 id="local-storage">4. Information Stored Locally</h2>
+      <p>
+        Screen Off Widget stores only minimal operational state locally on your device inside Android's private
+        <code>SharedPreferences</code> file (<code>screen_off_widget_prefs</code>):
+      </p>
+      <ul>
+        <li>
+          <strong>Consent preference (<code>accessibility_disclosure_accepted</code>):</strong> A boolean value
+          indicating whether you have accepted the in-app Accessibility Service disclosure.
+        </li>
+        <li>
+          <strong>Per-widget tap timestamps (<code>last_tap_&lt;id&gt;</code>):</strong> Temporary elapsed-time
+          timestamps stored per widget ID solely to detect whether two taps occurred within the double-tap interval.
+        </li>
+      </ul>
+      <p>
+        This locally stored data stays on your device and is never uploaded or transmitted off your device.
+      </p>
+    </section>
+
+    <section aria-labelledby="collection-and-transmission">
+      <h2 id="collection-and-transmission">5. Data Collection and Transmission</h2>
+      <p>
+        Screen Off Widget operates completely offline:
+      </p>
+      <ul>
+        <li>No user accounts or sign-in.</li>
+        <li>No backend server.</li>
+        <li>No internet permission declared in the application manifest.</li>
+        <li>No analytics SDKs, advertising SDKs, or third-party tracking.</li>
+        <li>No transmission of locally stored preferences or widget tap timestamps over the internet.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="data-sharing">
+      <h2 id="data-sharing">6. Data Sharing and Third-Party Services</h2>
+      <p>
+        We do not sell, rent, or share any user information with third parties. Screen Off Widget does not integrate
+        third-party analytics, advertising, crash-reporting, or data-collection services.
+      </p>
+    </section>
+
+    <section aria-labelledby="data-security">
+      <h2 id="data-security">7. Data Security</h2>
+      <p>
+        The limited operational state stored by the app (<code>accessibility_disclosure_accepted</code> and
+        <code>last_tap_&lt;id&gt;</code>) is kept in Android's private application storage (<code>MODE_PRIVATE</code>)
+        within the Android application sandbox. Because the app does not maintain user accounts or transmit data to
+        external servers, no user data is stored on external servers.
+      </p>
+    </section>
+
+    <section aria-labelledby="retention-and-deletion">
+      <h2 id="retention-and-deletion">8. Data Retention and Deletion</h2>
+      <ul>
+        <li>
+          <strong>Widget tap timestamps:</strong> Removed automatically when the corresponding widget is deleted from
+          your home screen, and overwritten or cleared during normal tap handling.
+        </li>
+        <li>
+          <strong>Consent preference:</strong> Retained locally while the app remains installed until you clear the
+          app's data or uninstall Screen Off Widget.
+        </li>
+      </ul>
+      <p>
+        You can delete all locally stored app data at any time by clearing storage for Screen Off Widget in Android
+        Settings or uninstalling the application.
+      </p>
+    </section>
+
+    <section aria-labelledby="childrens-privacy">
+      <h2 id="childrens-privacy">9. Children's Privacy</h2>
+      <p>
+        Screen Off Widget does not collect personal information from anyone, including children. Because the app does
+        not collect or transmit personal data, we do not knowingly collect personal information from children.
+      </p>
+    </section>
+
+    <section aria-labelledby="user-choices">
+      <h2 id="user-choices">10. User Choices and Accessibility Permission Revocation</h2>
+      <p>
+        Using the Accessibility Service is optional and requires your explicit in-app agreement before the app will open
+        Android Accessibility Settings. If you choose <strong>Not Now</strong> on the disclosure screen, Accessibility
+        settings will not be opened and the widget will not lock the screen.
+      </p>
+      <p>
+        You can disable or revoke the Accessibility Service permission at any time in your device's Android
+        Accessibility Settings. If the permission is disabled, Screen Off Widget will no longer be able to lock your
+        screen.
+      </p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">11. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy if the app's functionality, data handling, or applicable requirements change.
+        Any updates will be published on this page with an updated effective date.
+      </p>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">12. Contact Information</h2>
+      <p>
+        If you have questions or concerns about this Privacy Policy or Screen Off Widget's privacy practices, please
+        contact:
+      </p>
+      <p>
+        <strong>Align Apps4</strong><br>
+        Email: <a href="mailto:alignapps4@gmail.com">alignapps4@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      <p>Screen Off Widget (<code>com.alignapps.widgetpro</code>) &mdash; Align Apps4</p>
+    </footer>
+  </main>
+</body>
+
+</html>
