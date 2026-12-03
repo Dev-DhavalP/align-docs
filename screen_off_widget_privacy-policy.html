@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -110,7 +109,6 @@
     }
   </style>
 </head>
-
 <body>
   <main>
     <header>
@@ -118,8 +116,8 @@
       <p class="meta">
         <strong>App Name:</strong> Screen Off Widget<br>
         <strong>Package Name:</strong> <code>com.widgetpro</code><br>
-        <strong>Developer:</strong> Align Apps4<br>
-        <strong>Effective Date:</strong> November 30, 2026<br>
+        <strong>Developer:</strong> Align Apps4 (Personal)<br>
+        <strong>Effective Date:</strong> December 3, 2026<br>
         <strong>Support Email:</strong> <a href="mailto:alignapps4@gmail.com">alignapps4@gmail.com</a>
       </p>
     </header>
@@ -128,12 +126,10 @@
       <h2 id="introduction">1. Introduction</h2>
       <p>
         Align Apps4 ("we", "our", or "us") respects your privacy. This Privacy Policy explains how
-        <strong>Screen Off Widget</strong> (<code>com.widgetpro</code>) handles information when you use the
-        application.
+        <strong>Screen Off Widget</strong> (<code>com.widgetpro</code>) handles information when you use the application.
       </p>
       <p>
-        Screen Off Widget provides an invisible, resizable Android home-screen widget that locks your device screen when
-        you double-tap the widget area.
+        Screen Off Widget provides an invisible, resizable Android home-screen widget and a Lock Screen launcher shortcut that lock your device screen when activated.
       </p>
     </section>
 
@@ -143,53 +139,31 @@
         <strong>We do not collect, upload, sell, or share personal information.</strong>
       </p>
       <p>
-        Screen Off Widget does not require user accounts and does not collect your name, email address, phone number,
-        contacts, location, photos, files, device identifiers, or browsing history.
+        Screen Off Widget does not require user accounts and does not collect your name, email address, phone number, contacts, location, photos, files, device identifiers, or browsing history.
       </p>
     </section>
 
-    <section aria-labelledby="accessibility-service">
-      <h2 id="accessibility-service">3. Android Accessibility Service Usage</h2>
+    <section aria-labelledby="device-admin">
+      <h2 id="device-admin">3. Device Administrator Permission Usage</h2>
       <p>
-        Screen Off Widget uses Android's Accessibility Service exclusively to perform the system screen-lock action
-        (<code>GLOBAL_ACTION_LOCK_SCREEN</code>) when you double-tap the home-screen widget.
+        Screen Off Widget uses Android's <code>DevicePolicyManager</code> (<code>lockNow()</code>) with the <code>force-lock</code> Device Admin policy solely to lock your device screen when you double-tap the home-screen widget or use the Lock Screen shortcut.
       </p>
       <p>
-        Before you can open Android Accessibility settings or trigger screen locking from the widget, the app presents a
-        dedicated in-app disclosure and requires you to explicitly agree. You must then manually enable the
-        Accessibility Service in your device's Android Accessibility Settings.
+        The app checks whether your device has a secure lock-screen credential (PIN, pattern, or password) via <code>KeyguardManager.isDeviceSecure</code> before allowing Device Admin activation. The app does not read, set, reset, or modify your PIN, pattern, password, or biometric data.
       </p>
       <p>
-        In the app's Accessibility Service configuration, <code>canRetrieveWindowContent</code> is set to
-        <code>false</code> and no accessibility event types are configured. The Accessibility Service does not:
-      </p>
-      <ul>
-        <li>Read screen content or on-screen text.</li>
-        <li>Monitor your interactions or activity in other apps.</li>
-        <li>Record keystrokes or user input.</li>
-        <li>Capture screenshots.</li>
-        <li>Collect or transmit personal or sensitive information.</li>
-      </ul>
-      <p>
-        Screen Off Widget is a general-purpose utility for locking the device screen via a home-screen widget and is not
-        an accessibility tool designed for users with disabilities.
+        Screen Off Widget does not use Android Accessibility Service, does not read screen content, and does not monitor activity in other apps.
       </p>
     </section>
 
     <section aria-labelledby="local-storage">
       <h2 id="local-storage">4. Information Stored Locally</h2>
       <p>
-        Screen Off Widget stores only minimal operational state locally on your device inside Android's private
-        <code>SharedPreferences</code> file (<code>screen_off_widget_prefs</code>):
+        Screen Off Widget stores only minimal operational state locally on your device inside Android's private <code>SharedPreferences</code> file (<code>screen_off_widget_prefs</code>):
       </p>
       <ul>
         <li>
-          <strong>Consent preference (<code>accessibility_disclosure_accepted</code>):</strong> A boolean value
-          indicating whether you have accepted the in-app Accessibility Service disclosure.
-        </li>
-        <li>
-          <strong>Per-widget tap timestamps (<code>last_tap_&lt;id&gt;</code>):</strong> Temporary elapsed-time
-          timestamps stored per widget ID solely to detect whether two taps occurred within the double-tap interval.
+          <strong>Per-widget tap timestamps (<code>last_tap_&lt;id&gt;</code>):</strong> Temporary elapsed-time timestamps stored per widget ID solely to detect whether two taps occurred within the 400ms double-tap interval.
         </li>
       </ul>
       <p>
@@ -207,81 +181,59 @@
         <li>No backend server.</li>
         <li>No internet permission declared in the application manifest.</li>
         <li>No analytics SDKs, advertising SDKs, or third-party tracking.</li>
-        <li>No transmission of locally stored preferences or widget tap timestamps over the internet.</li>
+        <li>No transmission of locally stored widget tap timestamps over the internet.</li>
       </ul>
     </section>
 
     <section aria-labelledby="data-sharing">
       <h2 id="data-sharing">6. Data Sharing and Third-Party Services</h2>
       <p>
-        We do not sell, rent, or share any user information with third parties. Screen Off Widget does not integrate
-        third-party analytics, advertising, crash-reporting, or data-collection services.
+        We do not sell, rent, or share any user information with third parties. Screen Off Widget does not integrate third-party analytics, advertising, crash-reporting, or data-collection services.
       </p>
     </section>
 
     <section aria-labelledby="data-security">
       <h2 id="data-security">7. Data Security</h2>
       <p>
-        The limited operational state stored by the app (<code>accessibility_disclosure_accepted</code> and
-        <code>last_tap_&lt;id&gt;</code>) is kept in Android's private application storage (<code>MODE_PRIVATE</code>)
-        within the Android application sandbox. Because the app does not maintain user accounts or transmit data to
-        external servers, no user data is stored on external servers.
+        The temporary tap timestamps stored by the app (<code>last_tap_&lt;id&gt;</code>) are kept in Android's private application storage (<code>MODE_PRIVATE</code>) within the Android application sandbox. Because the app does not maintain user accounts or transmit data to external servers, no user data is stored on external servers.
       </p>
     </section>
 
     <section aria-labelledby="retention-and-deletion">
       <h2 id="retention-and-deletion">8. Data Retention and Deletion</h2>
-      <ul>
-        <li>
-          <strong>Widget tap timestamps:</strong> Removed automatically when the corresponding widget is deleted from
-          your home screen, and overwritten or cleared during normal tap handling.
-        </li>
-        <li>
-          <strong>Consent preference:</strong> Retained locally while the app remains installed until you clear the
-          app's data or uninstall Screen Off Widget.
-        </li>
-      </ul>
       <p>
-        You can delete all locally stored app data at any time by clearing storage for Screen Off Widget in Android
-        Settings or uninstalling the application.
+        Widget tap timestamps are removed automatically when the corresponding widget is deleted from your home screen, and overwritten or cleared during normal tap handling. You can also delete all locally stored app data by clearing storage for Screen Off Widget in Android Settings or uninstalling the application.
       </p>
     </section>
 
     <section aria-labelledby="childrens-privacy">
       <h2 id="childrens-privacy">9. Children's Privacy</h2>
       <p>
-        Screen Off Widget does not collect personal information from anyone, including children. Because the app does
-        not collect or transmit personal data, we do not knowingly collect personal information from children.
+        Screen Off Widget does not collect personal information from anyone, including children. Because the app does not collect or transmit personal data, we do not knowingly collect personal information from children.
       </p>
     </section>
 
     <section aria-labelledby="user-choices">
-      <h2 id="user-choices">10. User Choices and Accessibility Permission Revocation</h2>
+      <h2 id="user-choices">10. User Choices and Device Admin Deactivation</h2>
       <p>
-        Using the Accessibility Service is optional and requires your explicit in-app agreement before the app will open
-        Android Accessibility Settings. If you choose <strong>Not Now</strong> on the disclosure screen, Accessibility
-        settings will not be opened and the widget will not lock the screen.
+        Granting Device Admin permission is optional and requires your explicit confirmation in Android's system dialog. You can deactivate Device Admin at any time using the <strong>Deactivate Device Admin</strong> button inside Screen Off Widget or in your device's Android Security Settings.
       </p>
       <p>
-        You can disable or revoke the Accessibility Service permission at any time in your device's Android
-        Accessibility Settings. If the permission is disabled, Screen Off Widget will no longer be able to lock your
-        screen.
+        Android requires Device Admin to be deactivated before uninstalling the app.
       </p>
     </section>
 
     <section aria-labelledby="changes">
       <h2 id="changes">11. Changes to This Privacy Policy</h2>
       <p>
-        We may update this Privacy Policy if the app's functionality, data handling, or applicable requirements change.
-        Any updates will be published on this page with an updated effective date.
+        We may update this Privacy Policy if the app's functionality, data handling, or applicable requirements change. Any updates will be published on this page with an updated effective date.
       </p>
     </section>
 
     <section aria-labelledby="contact">
       <h2 id="contact">12. Contact Information</h2>
       <p>
-        If you have questions or concerns about this Privacy Policy or Screen Off Widget's privacy practices, please
-        contact:
+        If you have questions or concerns about this Privacy Policy or Screen Off Widget's privacy practices, please contact:
       </p>
       <p>
         <strong>Align Apps4</strong><br>
@@ -294,5 +246,4 @@
     </footer>
   </main>
 </body>
-
 </html>
